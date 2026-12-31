@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import type { SessioneCompleta, TipoSessione } from "./types";
+import { C, VETRO, SOMBRA_CARD, Logo, noAcc } from "./tema";
 
 export interface Cliente {
   id: number;
@@ -15,23 +16,7 @@ export interface Cliente {
   dataCreazioneISO: string;
 }
 
-const C = {
-  orange:      "#E8610A",
-  orangeMid:   "#F97316",
-  orangeLight: "#FEF0E6",
-  dark:        "#0D0D0D",
-  green:       "#1D9E75",
-  greenLight:  "#E1F5EE",
-  greenDark:   "#0F6E56",
-  purple:      "#534AB7",
-  amber:       "#BA7517",
-  amberLight:  "#FAEEDA",
-  amberDark:   "#854F0B",
-  red:         "#A32D2D",
-  redLight:    "#FCEBEB",
-  border:      "rgba(0,0,0,0.08)",
-  bg:          "#f5f5f5",
-} as const;
+
 
 const SESSION_COLORS: Record<TipoSessione, string> = {
   Registrazione: C.orange,
@@ -74,12 +59,12 @@ function calcolaStats(sessioni: SessioneCompleta[]) {
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: 10, fontWeight: 700, color: "#aaa", textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 10 }}>{children}</div>;
+  return <div style={{ fontSize: 10, fontWeight: 700, color: C.t3, textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 10 }}>{children}</div>;
 }
 
 function Avatar({ nome, color, size = 42 }: { nome: string; color: string; size?: number }) {
   return (
-    <div style={{ width: size, height: size, borderRadius: "50%", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.33, fontWeight: 700, color: "#fff", flexShrink: 0 }}>
+    <div style={{ width: size, height: size, borderRadius: "50%", background: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.33, fontWeight: 700, color: C.t1, flexShrink: 0 }}>
       {iniziali(nome)}
     </div>
   );
@@ -106,28 +91,28 @@ function FormCliente({ cliente, onSalva, onClose }: { cliente?: Cliente; onSalva
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "flex-end" }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 430, margin: "0 auto", background: "#fff", borderRadius: "16px 16px 0 0", padding: "20px 16px 32px" }}>
+      <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 430, margin: "0 auto", background: "linear-gradient(180deg,#2a231e,#1a1511)", borderRadius: "16px 16px 0 0", padding: "20px 16px 32px" }}>
         <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 16 }}>{cliente ? "Modifica cliente" : "Nuovo cliente"}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Nome completo</div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: C.t2, textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Nome completo</div>
             <input type="text" placeholder="es. Mario Bianchi" value={nome} onChange={e => setNome(e.target.value)}
               style={{ width: "100%", padding: "11px 13px", borderRadius: 10, border: `0.5px solid ${errori.nome ? C.orange : C.border}`, fontSize: 14, boxSizing: "border-box" as const, outline: "none" }} />
             {errori.nome && <div style={{ fontSize: 11, color: C.orange, marginTop: 4 }}>{errori.nome}</div>}
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Email</div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: C.t2, textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Email</div>
             <input type="email" placeholder="es. mario@email.com" value={email} onChange={e => setEmail(e.target.value)}
               style={{ width: "100%", padding: "11px 13px", borderRadius: 10, border: `0.5px solid ${errori.email ? C.orange : C.border}`, fontSize: 14, boxSizing: "border-box" as const, outline: "none" }} />
             {errori.email && <div style={{ fontSize: 11, color: C.orange, marginTop: 4 }}>{errori.email}</div>}
           </div>
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Telefono <span style={{ fontWeight: 400, color: "#bbb" }}>(opzionale)</span></div>
+            <div style={{ fontSize: 10, fontWeight: 700, color: C.t2, textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 6 }}>Telefono <span style={{ fontWeight: 400, color: C.t3 }}>(opzionale)</span></div>
             <input type="tel" placeholder="es. +39 333 123 4567" value={tel} onChange={e => setTel(e.target.value)}
               style={{ width: "100%", padding: "11px 13px", borderRadius: 10, border: `0.5px solid ${C.border}`, fontSize: 14, boxSizing: "border-box" as const, outline: "none" }} />
           </div>
           <button onClick={() => { if (valida()) onSalva({ nome: nome.trim(), email: email.trim(), telefono: tel.trim() }); }}
-            style={{ padding: "13px", borderRadius: 12, border: "none", background: C.orange, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", marginTop: 4 }}>
+            style={{ padding: "13px", borderRadius: 12, border: "none", background: C.grad, color: C.onAccent, fontSize: 15, fontWeight: 700, cursor: "pointer", marginTop: 4 }}>
             {cliente ? "Salva modifiche" : "Aggiungi cliente"}
           </button>
         </div>
@@ -162,15 +147,15 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
   return (
     <>
       {toast && (
-        <div style={{ position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: C.green, color: "#fff", borderRadius: 12, padding: "11px 20px", fontSize: 13, fontWeight: 700, zIndex: 300, whiteSpace: "nowrap" }}>{toast}</div>
+        <div style={{ position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: C.green, color: C.onAccent, borderRadius: 12, padding: "11px 20px", fontSize: 13, fontWeight: 700, zIndex: 300, whiteSpace: "nowrap" }}>{toast}</div>
       )}
       {showModifica && <FormCliente cliente={cliente} onSalva={handleModifica} onClose={() => setShowModifica(false)} />}
 
-      <div style={{ width: "100%", minHeight: "100dvh", background: C.bg, display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
+      <div style={{ width: "100%", minHeight: "100dvh", background: "transparent", display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
 
         {/* HEADER con Dynamic Island fix */}
         <div style={{
-          background: C.dark,
+          background: "transparent",
           paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)",
           paddingBottom: 18,
           paddingLeft: 16,
@@ -185,7 +170,7 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
           </div>
 
           <Avatar nome={cliente.nome} color={colore} size={52} />
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#fff", marginTop: 10, letterSpacing: "-0.3px" }}>{cliente.nome}</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: C.t1, marginTop: 10, letterSpacing: "-0.3px" }}>{cliente.nome}</div>
           <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 3 }}>
             {cliente.email}{cliente.telefono ? ` · ${cliente.telefono}` : ""}
           </div>
@@ -194,7 +179,7 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: "rgba(255,255,255,0.08)", borderRadius: 10, overflow: "hidden", marginTop: 14 }}>
             {[
               { num: String(stats.numSessioni), lbl: "Sessioni",  color: C.orange },
-              { num: `€${stats.totale}`,        lbl: "Totale",    color: "#fff"   },
+              { num: `€${stats.totale}`,        lbl: "Totale",    color: C.t1   },
               { num: `€${stats.incassato}`,      lbl: "Incassato", color: C.green  },
             ].map((item, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.05)", padding: "10px 8px", textAlign: "center" }}>
@@ -209,15 +194,15 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
         <div style={{ flex: 1, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 12, paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 80px)" }}>
 
           {/* CONTATTI */}
-          <div style={{ background: "#fff", border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
+          <div style={{ background: VETRO, boxShadow: SOMBRA_CARD, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
             <SectionLabel>Contatti</SectionLabel>
             {[
               { lbl: "Email",      val: cliente.email,    color: C.orange },
-              { lbl: "Telefono",   val: cliente.telefono || "—", color: "#222" },
-              { lbl: "Cliente dal", val: formatMeseAnno(cliente.dataCreazioneISO), color: "#222" },
+              { lbl: "Telefono",   val: cliente.telefono || "—", color: C.t1 },
+              { lbl: "Cliente dal", val: formatMeseAnno(cliente.dataCreazioneISO), color: C.t1 },
             ].map((row, i, arr) => (
-              <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: i < arr.length - 1 ? `0.5px solid rgba(0,0,0,0.05)` : "none" }}>
-                <span style={{ fontSize: 12, color: "#888" }}>{row.lbl}</span>
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: i < arr.length - 1 ? `0.5px solid rgba(255,255,255,0.08)` : "none" }}>
+                <span style={{ fontSize: 12, color: C.t2 }}>{row.lbl}</span>
                 <span style={{ fontSize: 12, fontWeight: 600, color: row.color, maxWidth: "60%", textAlign: "right", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.val}</span>
               </div>
             ))}
@@ -235,20 +220,20 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
           )}
 
           {/* STORICO */}
-          <div style={{ background: "#fff", border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
+          <div style={{ background: VETRO, boxShadow: SOMBRA_CARD, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
             <SectionLabel>Storico sessioni ({stats.numSessioni})</SectionLabel>
             {sessioniOrdinate.length === 0 ? (
-              <div style={{ fontSize: 13, color: "#aaa", textAlign: "center", padding: "12px 0" }}>Nessuna sessione</div>
+              <div style={{ fontSize: 13, color: C.t3, textAlign: "center", padding: "12px 0" }}>Nessuna sessione</div>
             ) : (
               sessioniOrdinate.map((s, i) => (
-                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < sessioniOrdinate.length - 1 ? `0.5px solid rgba(0,0,0,0.05)` : "none" }}>
+                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: i < sessioniOrdinate.length - 1 ? `0.5px solid rgba(255,255,255,0.08)` : "none" }}>
                   <div style={{ width: 8, height: 8, borderRadius: "50%", background: SESSION_COLORS[s.tipo as TipoSessione], flexShrink: 0 }} />
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: "#333" }}>{s.tipo}</div>
-                    <div style={{ fontSize: 11, color: "#aaa", marginTop: 1 }}>{formatDataBreve(s.data)} · {s.oraInizio}–{s.oraFine}</div>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: C.t1 }}>{s.tipo}</div>
+                    <div style={{ fontSize: 11, color: C.t3, marginTop: 1 }}>{formatDataBreve(s.data)} · {s.oraInizio}–{s.oraFine}</div>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#222" }}>€{s.prezzo}</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: C.t1 }}>€{s.prezzo}</div>
                     <div style={{ fontSize: 10, fontWeight: 600, padding: "1px 6px", borderRadius: 8, background: s.pagato ? C.greenLight : C.amberLight, color: s.pagato ? C.greenDark : C.amberDark, marginTop: 2 }}>
                       {s.pagato ? "Pagato" : "Non pagato"}
                     </div>
@@ -261,11 +246,11 @@ function SchedaCliente({ cliente, clienteIndex, sessioni, onClose, onModifica, o
           {/* AZIONI */}
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <button onClick={() => onNuovaPrenotazione(cliente.id)}
-              style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", background: C.orange, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: `0 4px 14px ${C.orange}44` }}>
+              style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", background: C.grad, color: C.onAccent, fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: `0 4px 14px ${C.orange}44` }}>
               Nuova prenotazione
             </button>
             <button onClick={() => setShowModifica(true)}
-              style={{ width: "100%", padding: "13px", borderRadius: 12, border: `0.5px solid ${C.border}`, background: "#fff", color: "#444", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+              style={{ width: "100%", padding: "13px", borderRadius: 12, border: `0.5px solid ${C.border}`, background: VETRO, boxShadow: SOMBRA_CARD, color: "rgba(243,238,231,0.8)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
               Modifica cliente
             </button>
           </div>
@@ -324,11 +309,11 @@ export default function SezioneClienti({ clienti, sessioni, onClose, onAggiungiC
         />
       )}
 
-      <div style={{ width: "100%", minHeight: "100dvh", background: C.bg, display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
+      <div style={{ width: "100%", minHeight: "100dvh", background: "transparent", display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
 
         {/* HEADER con Dynamic Island fix */}
         <div style={{
-          background: C.dark,
+          background: "transparent",
           paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)",
           paddingBottom: 14,
           paddingLeft: 16,
@@ -337,11 +322,11 @@ export default function SezioneClienti({ clienti, sessioni, onClose, onAggiungiC
         }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: "#fff", letterSpacing: "-0.3px" }}>Clienti</div>
+              <div className="ph" style={{ fontSize: 26, color: C.t1, letterSpacing: 0.4 }}>Clienti</div>
               <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 2 }}>{clienti.length} clienti attivi</div>
             </div>
-            <button onClick={() => setShowFormNuovo(true)} style={{ width: 36, height: 36, borderRadius: "50%", background: C.orange, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/></svg>
+            <button onClick={() => setShowFormNuovo(true)} style={{ width: 36, height: 36, borderRadius: "50%", background: C.grad, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="#1A140F" strokeWidth="1.8" strokeLinecap="round"/></svg>
             </button>
           </div>
 
@@ -352,25 +337,25 @@ export default function SezioneClienti({ clienti, sessioni, onClose, onAggiungiC
               <path d="M9 9l3 3" stroke="rgba(255,255,255,0.3)" strokeWidth="1.2" strokeLinecap="round"/>
             </svg>
             <input type="text" placeholder="Cerca cliente…" value={ricerca} onChange={e => setRicerca(e.target.value)}
-              style={{ background: "none", border: "none", outline: "none", fontSize: 13, color: "#fff", width: "100%" }} />
+              style={{ background: "none", border: "none", outline: "none", fontSize: 13, color: C.t1, width: "100%" }} />
           </div>
         </div>
 
         {/* LISTA */}
         <div style={{ flex: 1, overflowY: "auto", padding: "12px 16px", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 80px)", display: "flex", flexDirection: "column", gap: 8 }}>
           {filtratiIndex.length === 0 ? (
-            <div style={{ fontSize: 13, color: "#aaa", textAlign: "center", padding: "32px 0" }}>Nessun cliente trovato</div>
+            <div style={{ fontSize: 13, color: C.t3, textAlign: "center", padding: "32px 0" }}>Nessun cliente trovato</div>
           ) : (
             filtratiIndex.map(({ c, i }) => {
               const stats  = calcolaStats(sessioniDiCliente(c.id));
               const colore = avatarColor(i);
               return (
                 <div key={c.id} onClick={() => { setCliente(c); setClienteIndex(i); }}
-                  style={{ background: "#fff", border: `0.5px solid ${C.border}`, borderRadius: 12, padding: "12px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
+                  style={{ background: VETRO, boxShadow: SOMBRA_CARD, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: "12px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
                   <Avatar nome={c.nome} color={colore} size={44} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: "#111" }}>{c.nome}</div>
-                    <div style={{ fontSize: 11, color: "#888", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.email}</div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: C.t1 }}>{c.nome}</div>
+                    <div style={{ fontSize: 11, color: C.t2, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.email}</div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
                     <div style={{ fontSize: 10, fontWeight: 600, padding: "2px 8px", borderRadius: 10, background: C.orangeLight, color: C.orange }}>{stats.numSessioni} sessioni</div>
@@ -380,7 +365,7 @@ export default function SezioneClienti({ clienti, sessioni, onClose, onAggiungiC
                     }
                   </div>
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ marginLeft: 4, flexShrink: 0 }}>
-                    <path d="M4 2l4 4-4 4" stroke="#ddd" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M4 2l4 4-4 4" stroke="rgba(243,238,231,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
               );
