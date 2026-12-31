@@ -270,7 +270,7 @@ export function Pagina({ titolo, sotto, azione, children }: { titolo: string; so
       <div className="bc-mobile-header" style={{ padding: "calc(env(safe-area-inset-top, 0px) + 16px) 0 2px" }}><Logo /></div>
       <div className="tit" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12, padding: "14px 0" }}>
         <div style={{ minWidth: 0 }}>
-          <h1 className="ph" style={{ margin: 0, fontSize: "clamp(24px, 8.4vw, 34px)", lineHeight: 1.05, letterSpacing: 0.4 }}>{noAcc(titolo)}</h1>
+          <h1 className="ph" style={{ margin: 0, color: C.t1, fontSize: "clamp(24px, 8.4vw, 34px)", lineHeight: 1.05, letterSpacing: 0.4 }}>{noAcc(titolo)}</h1>
           {sotto && <div style={{ fontSize: 14, color: C.t2, marginTop: 4 }}>{sotto}</div>}
         </div>
         {azione}
