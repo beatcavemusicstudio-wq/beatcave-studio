@@ -6,6 +6,7 @@
  */
 
 import { useState, useEffect } from "react";
+import { C, VETRO, SOMBRA_CARD, Logo, noAcc } from "./tema";
 
 const BASE = "https://lpznonwpofwywtvikgfm.supabase.co/rest/v1";
 const KEY  = "sb_publishable_BGd9aD4jqt6K6txVpDCifA_C-IvCaP_";
@@ -24,16 +25,7 @@ async function req(path: string, options?: RequestInit) {
   return text ? JSON.parse(text) : null;
 }
 
-const C = {
-  orange:      "#E8610A",
-  orangeLight: "#FEF0E6",
-  dark:        "#0D0D0D",
-  green:       "#1D9E75",
-  greenLight:  "#E1F5EE",
-  greenDark:   "#0F6E56",
-  border:      "rgba(0,0,0,0.08)",
-  bg:          "#f5f5f5",
-} as const;
+
 
 const MESI = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 const MESI_BREVI = ["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
@@ -91,7 +83,7 @@ function formatDataLeggibile(iso: string): string {
 function oggiISO(): string { return new Date().toISOString().split("T")[0]; }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: 10, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 8 }}>{children}</div>;
+  return <div style={{ fontSize: 10, fontWeight: 700, color: C.t2, textTransform: "uppercase", letterSpacing: "0.9px", marginBottom: 8 }}>{children}</div>;
 }
 
 export default function SezioneDisponibilita() {
@@ -174,17 +166,18 @@ export default function SezioneDisponibilita() {
   };
 
   return (
-    <div style={{ width: "100%", minHeight: "100dvh", background: C.bg, display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
+    <div style={{ width: "100%", minHeight: "100dvh", background: "transparent", display: "flex", flexDirection: "column", fontFamily: "'SF Pro Text','Helvetica Neue',Arial,sans-serif", WebkitFontSmoothing: "antialiased" }}>
 
       {toast && (
-        <div style={{ position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: C.green, color: "#fff", borderRadius: 12, padding: "11px 20px", fontSize: 13, fontWeight: 700, zIndex: 300, whiteSpace: "nowrap" }}>{toast}</div>
+        <div style={{ position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: C.green, color: C.onAccent, borderRadius: 12, padding: "11px 20px", fontSize: 13, fontWeight: 700, zIndex: 300, whiteSpace: "nowrap" }}>{toast}</div>
       )}
 
       {/* HEADER */}
-      <div style={{ background: C.dark, paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)", paddingBottom: 14, paddingLeft: 16, paddingRight: 16, flexShrink: 0 }}>
+      <div style={{ background: "transparent", paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)", paddingBottom: 14, paddingLeft: 16, paddingRight: 16, flexShrink: 0 }}>
+        <div className="bc-mobile-header" style={{ marginBottom: 12 }}><Logo /></div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <div style={{ fontSize: 20, fontWeight: 700, color: "#fff", letterSpacing: "-0.3px" }}>Disponibilità</div>
+            <div className="ph" style={{ fontSize: 26, color: C.t1, letterSpacing: 0.4 }}>Disponibilità</div>
             <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 2 }}>Slot visibili ai clienti</div>
           </div>
         </div>
@@ -194,25 +187,25 @@ export default function SezioneDisponibilita() {
       <div style={{ flex: 1, overflowY: "auto", padding: "14px 16px", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 80px)", display: "flex", flexDirection: "column", gap: 12 }}>
 
         {/* CALENDARIO */}
-        <div style={{ background: "#fff", border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
+        <div style={{ background: VETRO, boxShadow: SOMBRA_CARD, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
             <div style={{ fontSize: 15, fontWeight: 600 }}>{MESI[mese]} {anno}</div>
             <div style={{ display: "flex", gap: 4 }}>
-              <button onClick={prev} style={{ width: 28, height: 28, borderRadius: 7, border: `0.5px solid ${C.border}`, background: "#f5f5f5", fontSize: 13, cursor: "pointer", color: "#555" }}>‹</button>
-              <button onClick={() => { setAnno(now.getFullYear()); setMese(now.getMonth()); setGiornoSel(oggiISO()); }} style={{ height: 28, padding: "0 10px", borderRadius: 7, border: `0.5px solid ${C.border}`, background: "#f5f5f5", fontSize: 11, fontWeight: 600, cursor: "pointer", color: C.orange }}>Oggi</button>
-              <button onClick={next} style={{ width: 28, height: 28, borderRadius: 7, border: `0.5px solid ${C.border}`, background: "#f5f5f5", fontSize: 13, cursor: "pointer", color: "#555" }}>›</button>
+              <button onClick={prev} style={{ width: 28, height: 28, borderRadius: 7, border: `0.5px solid ${C.border}`, background: "rgba(0,0,0,0.28)", fontSize: 13, cursor: "pointer", color: "rgba(243,238,231,0.75)" }}>‹</button>
+              <button onClick={() => { setAnno(now.getFullYear()); setMese(now.getMonth()); setGiornoSel(oggiISO()); }} style={{ height: 28, padding: "0 10px", borderRadius: 7, border: `0.5px solid ${C.border}`, background: "rgba(0,0,0,0.28)", fontSize: 11, fontWeight: 600, cursor: "pointer", color: C.orange }}>Oggi</button>
+              <button onClick={next} style={{ width: 28, height: 28, borderRadius: 7, border: `0.5px solid ${C.border}`, background: "rgba(0,0,0,0.28)", fontSize: 13, cursor: "pointer", color: "rgba(243,238,231,0.75)" }}>›</button>
             </div>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", marginBottom: 4 }}>
-            {GIORNI_BREVI.map((g, i) => <div key={i} style={{ textAlign: "center", fontSize: 10, color: "#aaa", padding: "2px 0" }}>{g}</div>)}
+            {GIORNI_BREVI.map((g, i) => <div key={i} style={{ textAlign: "center", fontSize: 10, color: C.t3, padding: "2px 0" }}>{g}</div>)}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 3 }}>
             {celle.map((cella, i) => {
               const isOggi  = cella.iso === oggiStr;
               const isSel   = cella.iso === giornoSel;
               const hasSlot = giorniConSlot.has(cella.iso);
-              let bg = "transparent", color = cella.corrente ? "#333" : "#ccc", fontWeight = 400, border = "none";
-              if (isOggi) { bg = C.orange; color = "#fff"; fontWeight = 700; }
+              let bg = "transparent", color = cella.corrente ? C.t1 : "rgba(243,238,231,0.25)", fontWeight = 400, border = "none";
+              if (isOggi) { bg = C.grad; color = C.onAccent; fontWeight = 700; }
               else if (isSel && cella.corrente) { bg = C.orangeLight; color = C.orange; fontWeight = 700; border = `1.5px solid ${C.orange}`; }
               return (
                 <div key={i} onClick={() => cella.corrente && setGiornoSel(cella.iso)}
@@ -226,7 +219,7 @@ export default function SezioneDisponibilita() {
         </div>
 
         {/* SLOT DEL GIORNO */}
-        <div style={{ background: "#fff", border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
+        <div style={{ background: VETRO, boxShadow: SOMBRA_CARD, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
             <SectionLabel>{formatDataLeggibile(giornoSel)}</SectionLabel>
             {slotAttivi.size < SLOT_FISSI.length && (
@@ -237,7 +230,7 @@ export default function SezioneDisponibilita() {
           </div>
 
           {loading ? (
-            <div style={{ fontSize: 13, color: "#aaa", textAlign: "center", padding: "12px 0" }}>Caricamento…</div>
+            <div style={{ fontSize: 13, color: C.t3, textAlign: "center", padding: "12px 0" }}>Caricamento…</div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {SLOT_FISSI.map(slot => {
@@ -246,13 +239,13 @@ export default function SezioneDisponibilita() {
                 const occupato = slotDb?.occupato ?? false;
                 return (
                   <div key={slot.inizio} onClick={() => toggleSlot(slot)}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 13px", borderRadius: 10, border: `0.5px solid ${attivo ? (occupato ? "#1D9E75" : C.orange) : C.border}`, background: attivo ? (occupato ? C.greenLight : C.orangeLight) : "#f9f9f9", cursor: "pointer" }}>
-                    <span style={{ fontSize: 14, fontWeight: attivo ? 700 : 500, color: attivo ? (occupato ? C.greenDark : C.orange) : "#888" }}>{slot.label}</span>
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "11px 13px", borderRadius: 10, border: `0.5px solid ${attivo ? (occupato ? "#1D9E75" : C.orange) : C.border}`, background: attivo ? (occupato ? C.greenLight : C.orangeLight) : "rgba(0,0,0,0.28)", cursor: "pointer" }}>
+                    <span style={{ fontSize: 14, fontWeight: attivo ? 700 : 500, color: attivo ? (occupato ? C.greenDark : C.orange) : C.t2 }}>{slot.label}</span>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                       {occupato && <span style={{ fontSize: 10, fontWeight: 600, padding: "2px 8px", borderRadius: 8, background: C.greenLight, color: C.greenDark }}>Prenotato</span>}
-                      <div style={{ width: 20, height: 20, borderRadius: "50%", background: attivo ? (occupato ? C.green : C.orange) : "#ddd", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        {attivo ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                        : <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2v6M2 5h6" stroke="#aaa" strokeWidth="1.5" strokeLinecap="round"/></svg>}
+                      <div style={{ width: 20, height: 20, borderRadius: "50%", background: attivo ? (occupato ? C.green : C.grad) : "rgba(255,255,255,0.14)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {attivo ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#1A140F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                        : <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2v6M2 5h6" stroke="rgba(243,238,231,0.35)" strokeWidth="1.5" strokeLinecap="round"/></svg>}
                       </div>
                     </div>
                   </div>
