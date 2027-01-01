@@ -24,6 +24,7 @@ import SezioneDisponibilita from "./SezioneDisponibilita";
 import SezioneRichieste from "./SezioneRichieste";
 import SezionePacchetti from "./SezionePacchetti";
 import SezioneStorage from "./SezioneStorage";
+import SezioneInstagram from "./SezioneInstagram";
 import { contaRichiesteInAttesa } from "./beatcaveApi";
 import {
   C, Card, Btn, Pagina, Foglio, Logo, Sfondo, Icona, Conta, Pillola,
@@ -31,8 +32,8 @@ import {
   oggiISO, noAcc, formatDataBreve,
 } from "./tema";
 
-type TabId = "home" | "calendario" | "richieste" | "pacchetti" | "clienti" | "fatture" | "disponibilita" | "storage";
-type Schermata = "home" | "nuova-prenotazione" | "scheda-sessione" | "clienti" | "fatture" | "calendario" | "disponibilita" | "richieste" | "pacchetti" | "storage";
+type TabId = "home" | "calendario" | "richieste" | "pacchetti" | "clienti" | "fatture" | "disponibilita" | "storage" | "instagram";
+type Schermata = "home" | "nuova-prenotazione" | "scheda-sessione" | "clienti" | "fatture" | "calendario" | "disponibilita" | "richieste" | "pacchetti" | "storage" | "instagram";
 type StatoSessione = "in_corso" | "confermata" | "da_confermare";
 
 const FONT = "'SF Pro Text','Helvetica Neue',Arial,sans-serif";
@@ -89,6 +90,7 @@ const VOCI_ALTRO: { id: TabId; label: string }[] = [
   { id: "fatture",       label: "Fatture" },
   { id: "disponibilita", label: "Disponibilità" },
   { id: "storage",       label: "Beatcave Cloud" },
+  { id: "instagram",     label: "Instagram" },
 ];
 
 function Pallino({ n }: { n: number }) {
@@ -110,6 +112,7 @@ function Sidebar({ activeTab, onChange, richiesteInAttesa }: { activeTab: TabId;
     { id: "fatture",       label: "Fatture",        icona: "fatture" },
     { id: "disponibilita", label: "Disponibilità",  icona: "disponibilita" },
     { id: "storage",       label: "Beatcave Cloud", icona: "storage" },
+    { id: "instagram",     label: "Instagram",      icona: "instagram" },
   ];
   return (
     <div className="bc-sidebar">
@@ -415,6 +418,7 @@ export default function App() {
     else if (tab === "richieste")  { setSchermata("richieste"); contaRichiesteInAttesa().then(setRichieste); }
     else if (tab === "pacchetti")  setSchermata("pacchetti");
     else if (tab === "storage")    setSchermata("storage");
+    else if (tab === "instagram")  setSchermata("instagram");
     else setSchermata("home");
   };
 
@@ -486,6 +490,7 @@ export default function App() {
   if (schermata === "richieste")     return wrap(<SezioneRichieste onCambio={dopoRichiesta} />);
   if (schermata === "pacchetti")     return wrap(<SezionePacchetti clienti={clienti} />);
   if (schermata === "storage") return wrap(<SezioneStorage />);
+  if (schermata === "instagram") return wrap(<SezioneInstagram />);
 
   // ── OGGI ──
   return wrap(
