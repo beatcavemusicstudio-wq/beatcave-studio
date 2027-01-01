@@ -31,32 +31,56 @@ function iniziali(nome: string): string {
 
 // ── Upload via Netlify Function (presigned URL) ──
 
+/** Da iPhone il "tipo" del file spesso è vuoto o strano: lo ricaviamo dall'estensione */
+function tipoAudio(file: File): string {
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const mappa: Record<string, string> = {
+    mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", aac: "audio/aac",
+    aif: "audio/aiff", aiff: "audio/aiff", flac: "audio/flac", ogg: "audio/ogg",
+  };
+  return mappa[ext] || file.type || "audio/mpeg";
+}
+
 async function uploadR2(file: File, path: string): Promise<string> {
+  const tipo = tipoAudio(file); // lo stesso valore va usato nei due passaggi
+
   // Step 1: chiedi URL pre-firmato alla Netlify Function
-  const fnRes = await fetch("/.netlify/functions/upload-audio", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ path, contentType: file.type || "audio/mpeg" }),
-  });
+  let fnRes: Response;
+  try {
+    fnRes = await fetch("/.netlify/functions/upload-audio", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path, contentType: tipo }),
+    });
+  } catch {
+    throw new Error("Passaggio 1: non riesco a contattare il server (connessione?)");
+  }
 
   if (!fnRes.ok) {
-    const err = await fnRes.json().catch(() => ({ error: "Errore funzione" }));
-    throw new Error(err.error ?? "Errore nel generare URL di upload");
+    const err = await fnRes.json().catch(() => ({ error: "" }));
+    throw new Error(`Passaggio 1 (autorizzazione) fallito, codice ${fnRes.status}${err.error ? ": " + String(err.error).slice(0, 120) : ""}`);
   }
 
   const { presignedUrl } = await fnRes.json();
+  if (!presignedUrl) throw new Error("Passaggio 1: il server non ha dato l'indirizzo di caricamento");
 
   // Step 2: carica direttamente su R2
-  const uploadRes = await fetch(presignedUrl, {
-    method: "PUT",
-    headers: { "Content-Type": file.type || "audio/mpeg" },
-    body: file,
-  });
+  let uploadRes: Response;
+  try {
+    uploadRes = await fetch(presignedUrl, {
+      method: "PUT",
+      headers: { "Content-Type": tipo },
+      body: file,
+    });
+  } catch {
+    const mb = Math.round(file.size / 1048576);
+    throw new Error(`Passaggio 2: il file (${mb} MB) non è arrivato. Connessione debole, file troppo pesante oppure blocco del browser (CORS)`);
+  }
 
   if (!uploadRes.ok) {
-    const errText = await uploadRes.text();
+    const errText = await uploadRes.text().catch(() => "");
     console.error("R2 error:", errText);
-    throw new Error(`Upload R2 fallito: ${uploadRes.status}`);
+    throw new Error(`Passaggio 2 (caricamento) fallito, codice ${uploadRes.status}`);
   }
 
   return `${PUBLIC_URL}/${path}`;
@@ -159,9 +183,7 @@ export default function SezioneStorage() {
     setShowNuovoBrano(false);
     setNuovoBrano("");
     setBranoPerUpload(nomeBrano);
-    requestAnimationFrame(() => {
-      fileInputRef.current?.click();
-    });
+    fileInputRef.current?.click(); // subito, altrimenti iPhone lo blocca
   };
 
   const handleUpload = async (file: File, brano: string) => {
@@ -184,7 +206,7 @@ export default function SezioneStorage() {
       mostraToast(`✓ "${file.name}" caricato!`);
     } catch (e) {
       console.error(e);
-      alert("Errore nel caricamento. Controlla la connessione.");
+      alert(`Errore nel caricamento.\n${e instanceof Error ? e.message : "Controlla la connessione."}`);
     } finally {
       setUploading(false);
     }
@@ -213,7 +235,7 @@ export default function SezioneStorage() {
 
       {toast && <div style={{ position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: C.green, color: C.onAccent, borderRadius: 12, padding: "11px 20px", fontSize: 13, fontWeight: 700, zIndex: 300, whiteSpace: "nowrap" }}>{toast}</div>}
 
-      <input ref={fileInputRef} type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" style={{ display: "none" }}
+      <input ref={fileInputRef} type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.aif,.aiff,.flac" style={{ display: "none" }}
         onChange={async e => {
           const file = e.target.files?.[0];
           if (file && branoPerUpload) {
@@ -321,7 +343,7 @@ export default function SezioneStorage() {
                       <span style={{ fontSize: 14, fontWeight: 700, color: C.t1 }}>{brano}</span>
                       <span style={{ fontSize: 10, color: C.t3, background: "rgba(0,0,0,0.28)", padding: "2px 8px", borderRadius: 8 }}>{perBrano[brano].length} file</span>
                     </div>
-                    <button onClick={() => { setBranoPerUpload(brano); setTimeout(() => fileInputRef.current?.click(), 100); }}
+                    <button onClick={() => { setBranoPerUpload(brano); fileInputRef.current?.click(); }}
                       style={{ fontSize: 11, fontWeight: 600, color: C.orange, background: C.orangeLight, border: "none", borderRadius: 8, padding: "5px 10px", cursor: "pointer" }}>
                       + Carica
                     </button>
