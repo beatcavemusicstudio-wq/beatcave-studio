@@ -146,6 +146,7 @@ const ICONE: Record<string, ReactElement> = {
   fatture:       <><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></>,
   disponibilita: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   storage:       <path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.25 18z"/>,
+  instagram:     <><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></>,
   plus:          <path d="M12 5v14M5 12h14"/>,
   back:          <path d="M15 6l-6 6 6 6"/>,
   chevron:       <path d="M9 6l6 6-6 6"/>,
