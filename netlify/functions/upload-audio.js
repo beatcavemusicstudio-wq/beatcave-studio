@@ -6,16 +6,17 @@
  * indirizzo temporaneo (valido 10 minuti) a cui il telefono manda il file
  * DIRETTAMENTE su Cloudflare R2. Così non ci sono limiti di peso del server.
  *
- * Chiavi: se su Netlify (Site configuration > Environment variables) esistono
- * R2_ACCESS_KEY_ID e R2_SECRET_ACCESS_KEY, usa quelle. Altrimenti usa quelle
- * scritte qui sotto (vecchio metodo) per non rompere nulla.
+ * Chiavi: NON sono scritte nel codice. Vengono lette da Netlify
+ * (Site configuration > Environment variables):
+ *   R2_ACCESS_KEY_ID      e      R2_SECRET_ACCESS_KEY
+ * Se mancano, la funzione lo dice chiaramente invece di fallire in silenzio.
  */
 const crypto = require("crypto");
 
 const R2_ENDPOINT = process.env.R2_ENDPOINT          || "https://5152ba61567f02cdbb439af3630b10b4.r2.cloudflarestorage.com";
 const R2_BUCKET   = process.env.R2_BUCKET            || "beatcave-audio";
-const R2_ACCESS   = process.env.R2_ACCESS_KEY_ID     || "8880ad678671b9e138a38986ea03a50e";
-const R2_SECRET   = process.env.R2_SECRET_ACCESS_KEY || "0b17e135a1b61c007da4a4205f37474af5da7c58790f6db861dfb9b56385be74";
+const R2_ACCESS   = process.env.R2_ACCESS_KEY_ID;
+const R2_SECRET   = process.env.R2_SECRET_ACCESS_KEY;
 
 const hmac = (key, data) => crypto.createHmac("sha256", key).update(data).digest();
 const sha256hex = (data) => crypto.createHash("sha256").update(data).digest("hex");
@@ -62,6 +63,10 @@ exports.handler = async (event) => {
   };
   if (event.httpMethod === "OPTIONS") return { statusCode: 200, headers: cors, body: "" };
   if (event.httpMethod !== "POST") return { statusCode: 405, headers: cors, body: JSON.stringify({ error: "Metodo non consentito" }) };
+
+  if (!R2_ACCESS || !R2_SECRET) {
+    return { statusCode: 500, headers: cors, body: JSON.stringify({ error: "Chiavi R2 non configurate su Netlify (R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)" }) };
+  }
 
   try {
     const { path } = JSON.parse(event.body || "{}");
